@@ -6,7 +6,10 @@ require('dotenv').config();
 const app = express();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: ['http://localhost:5173', 'http://localhost:5174'],
+  credentials: true
+}));
 app.use(express.json());
 
 // Connect to MongoDB
@@ -21,12 +24,12 @@ app.get('/', (req, res) => {
     status: 'success'
   });
 });
-// Auth routes
-app.use('/api/auth', require('./routes/authRoutes'));
-// User routes
-app.use('/api/users', require('./routes/userRoutes'));
 
+// Routes
+app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/swaps', require('./routes/swapRoutes'));
+
 // Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
